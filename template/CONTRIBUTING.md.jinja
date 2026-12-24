@@ -39,6 +39,9 @@ just typecheck   # Run type checking with ty
 {%- endif %}
 just test        # Run tests with pytest
 just qa          # Run lint{% if include_ty %}, typecheck,{% endif %} and test
+{%- if include_api %}
+just api-serve   # Run the API development server (health check at /health)
+{%- endif %}
 {%- if include_docs %}
 just docs-serve  # Serve the documentation locally
 just docs-build  # Build the documentation

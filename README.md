@@ -17,6 +17,7 @@ A [copier](https://github.com/copier-org/copier) template for scaffolding modern
     - **GitHub Actions** release workflows.
     - **Typer** CLI entry point boilerplate.
     - **[Commitizen](https://github.com/commitizen-tools/commitizen)** for conventional commits.
+    - **[FastAPI](https://fastapi.tiangolo.com/)** API with a health endpoint (off by default).
 
 ## Usage
 
@@ -34,7 +35,7 @@ Copier will ask you several questions to customize your project:
 2. **Package Name**: The Python package name (slugified).
 3. **Description**: A short description of the project.
 4. **Author Details**: Your name and email.
-5. **Optional Features**: Toggle on/off Documentation, Type Checking, Semantic Release, GitHub Workflows, CLI setup, and Commitizen.
+5. **Optional Features**: Toggle on/off Documentation, Type Checking, Semantic Release, GitHub Workflows, CLI setup, Commitizen, and the FastAPI API.
 
 ## Development
 

@@ -11,7 +11,9 @@ dependencies = [
 {%- if include_cli %}
     "typer>=0.12.0",
 {%- endif %}
-{% if include_cli %}
+{%- if include_api %}
+    "fastapi[standard]>=0.168.4",
+{%- endif %}{% if include_cli or include_api %}
 {% endif %}]
 
 [project.urls]
@@ -53,6 +55,11 @@ packages = ["src/{{ package_name }}"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+{%- if include_api %}
+
+[tool.fastapi]
+entrypoint = "{{ package_name }}.api:app"
+{%- endif %}
 {%- if include_semantic_release %}
 
 [tool.semantic_release]

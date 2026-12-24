@@ -28,6 +28,12 @@ typecheck:
 # Run tests
 test:
     uv run pytest
+{%- if include_api %}
+
+# Run the API development server
+api-serve:
+    uv run fastapi dev
+{%- endif %}
 {%- if include_docs %}
 
 # Serve documentation

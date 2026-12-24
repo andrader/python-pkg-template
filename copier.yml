@@ -59,3 +59,8 @@ include_commitizen:
   type: bool
   help: "Include Commitizen for conventional commits?"
   default: true
+
+include_api:
+  type: bool
+  help: "Include a FastAPI API?"
+  default: false
