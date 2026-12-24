@@ -7,17 +7,22 @@ requires-python = ">=3.12"
 authors = [
     { name = "{{ author_name }}", email = "{{ author_email }}" }
 ]
-dependencies = [ {% if include_cli %}"typer>=0.12.0"{% endif %} ]
+dependencies = [
+{%- if include_cli %}
+    "typer>=0.12.0",
+{%- endif %}
+{% if include_cli %}
+{% endif %}]
 
 [project.urls]
 Homepage = "https://github.com/{{ github_username }}/{{ project_name|lower|replace(' ', '-') }}"
 Issues = "https://github.com/{{ github_username }}/{{ project_name|lower|replace(' ', '-') }}/issues"
 Repository = "https://github.com/{{ github_username }}/{{ project_name|lower|replace(' ', '-') }}"
+{%- if include_cli %}
 
-{% if include_cli %}
 [project.scripts]
 {{ project_name|lower|replace(' ', '-') }} = "{{ package_name }}.main:app"
-{% endif %}
+{%- endif %}
 
 [build-system]
 requires = ["hatchling"]
@@ -27,13 +32,19 @@ build-backend = "hatchling.build"
 dev = [
     "pytest>=8.0.0",
     "ruff>=0.3.0",
-    {% if include_ty %}"ty>=0.0.29",{% endif %}
+{%- if include_ty %}
+    "ty>=0.0.29",
+{%- endif %}
+{%- if include_commitizen %}
     "commitizen>=4.1.0",
-    {% if include_semantic_release %}"python-semantic-release>=9.0.0",{% endif %}
-    "pre-commit>=4.0.0",
-    {% if include_docs %}
+{%- endif %}
+{%- if include_semantic_release %}
+    "python-semantic-release>=9.0.0",
+{%- endif %}
+    "prek>=0.6.2",
+{%- if include_docs %}
     "zensical>=0.1.8",
-    {% endif %}
+{%- endif %}
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -42,8 +53,8 @@ packages = ["src/{{ package_name }}"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+{%- if include_semantic_release %}
 
-{% if include_semantic_release %}
 [tool.semantic_release]
 version_toml = ["pyproject.toml:project.version"]
 build_command = "python -m pip install uv && uv build"
@@ -55,9 +66,9 @@ match = "main"
 
 [tool.semantic_release.changelog]
 changelog_file = "CHANGELOG.md"
-{% endif %}
+{%- endif %}
+{%- if include_ty %}
 
-{% if include_ty %}
 [tool.ty.src]
 include = ["src", "tests"]
-{% endif %}
+{%- endif %}

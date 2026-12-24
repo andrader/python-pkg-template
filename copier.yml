@@ -54,3 +54,8 @@ include_cli:
   type: bool
   help: "Include a CLI entry point?"
   default: true
+
+include_commitizen:
+  type: bool
+  help: "Include Commitizen for conventional commits?"
+  default: true

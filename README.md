@@ -8,6 +8,7 @@ A [copier](https://github.com/copier-org/copier) template for scaffolding modern
 - 🛠 **[just](https://github.com/casey/just)** for automated tasks.
 - ✨ **[Ruff](https://github.com/astral-sh/ruff)** for linting and formatting.
 - ✅ **[pytest](https://github.com/pytest-dev/pytest)** for testing.
+- 🪝 **[prek](https://github.com/j178/prek)** for pre-commit hooks.
 - 🏗 **[hatchling](https://hatch.pypa.io/)** as the build backend.
 - 🛠 **Optional Features** (via Copier prompts):
     - **[Zensical](https://github.com/zensical/zensical)** documentation setup.
@@ -15,6 +16,7 @@ A [copier](https://github.com/copier-org/copier) template for scaffolding modern
     - **Python Semantic Release** for automated versioning and changelogs.
     - **GitHub Actions** release workflows.
     - **Typer** CLI entry point boilerplate.
+    - **[Commitizen](https://github.com/commitizen-tools/commitizen)** for conventional commits.
 
 ## Usage
 
@@ -32,7 +34,7 @@ Copier will ask you several questions to customize your project:
 2. **Package Name**: The Python package name (slugified).
 3. **Description**: A short description of the project.
 4. **Author Details**: Your name and email.
-5. **Optional Features**: Toggle on/off Documentation, Type Checking, Semantic Release, GitHub Workflows, and CLI setup.
+5. **Optional Features**: Toggle on/off Documentation, Type Checking, Semantic Release, GitHub Workflows, CLI setup, and Commitizen.
 
 ## Development
 

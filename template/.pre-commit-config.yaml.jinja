@@ -1,11 +1,11 @@
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.3.0
+    rev: v0.17.8
     hooks:
-      - id: ruff
+      - id: ruff-check
         args: [ --fix ]
       - id: ruff-format
-  {% if include_ty -%}
+{%- if include_ty %}
   - repo: local
     hooks:
       - id: ty
@@ -15,9 +15,11 @@ repos:
         pass_filenames: false
         always_run: true
         types: [python]
-  {%- endif %}
+{%- endif %}
+{%- if include_commitizen %}
   - repo: https://github.com/commitizen-tools/commitizen
     rev: v4.1.0
     hooks:
       - id: commitizen
         stages: [commit-msg]
+{%- endif %}

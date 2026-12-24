@@ -3,8 +3,10 @@ set shell := ["bash", "-c"]
 # Setup development environment
 setup:
     uv sync
-    uv run pre-commit install
-    uv run pre-commit install --hook-type commit-msg
+    uv run prek install
+{%- if include_commitizen %}
+    uv run prek install --hook-type commit-msg
+{%- endif %}
 
 # Run all qa checks
 qa: lint {% if include_ty %}typecheck {% endif %}test
@@ -16,8 +18,8 @@ format:
 # Lint code
 lint:
     uv run ruff check .
+{%- if include_ty %}
 
-{% if include_ty -%}
 # Run type checker
 typecheck:
     uv run ty check
@@ -26,8 +28,8 @@ typecheck:
 # Run tests
 test:
     uv run pytest
+{%- if include_docs %}
 
-{% if include_docs -%}
 # Serve documentation
 docs-serve:
     uv run zensical serve
