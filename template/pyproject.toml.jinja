@@ -57,6 +57,7 @@ testpaths = ["tests"]
 
 [tool.semantic_release]
 version_toml = ["pyproject.toml:project.version"]
+commit_message = "chore(release): {version}"
 build_command = "python -m pip install uv && uv build"
 upload_to_pypi = false
 upload_to_release = true
