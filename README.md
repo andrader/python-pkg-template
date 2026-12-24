@@ -1,6 +1,6 @@
 # Python Package Template
 
-A modern, production-ready Python package template using `uv`, `copier`, and `just`.
+A [copier](https://github.com/copier-org/copier) template for scaffolding modern, production-ready Python packages.
 
 ## Features
 
