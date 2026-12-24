@@ -32,7 +32,7 @@ github_username:
 
 include_docs:
   type: bool
-  help: "Include MkDocs documentation setup?"
+  help: "Include Zensical documentation setup?"
   default: true
 
 include_ty:

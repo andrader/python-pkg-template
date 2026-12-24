@@ -10,7 +10,7 @@ A [copier](https://github.com/copier-org/copier) template for scaffolding modern
 - ✅ **[pytest](https://github.com/pytest-dev/pytest)** for testing.
 - 🏗 **[hatchling](https://hatch.pypa.io/)** as the build backend.
 - 🛠 **Optional Features** (via Copier prompts):
-    - **MkDocs** documentation setup with Material theme.
+    - **[Zensical](https://github.com/zensical/zensical)** documentation setup.
     - **ty** for high-performance type checking.
     - **Python Semantic Release** for automated versioning and changelogs.
     - **GitHub Actions** release workflows.
