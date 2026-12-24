@@ -1,73 +1,84 @@
-# Contributing to jup
+# Contributing to {{ project_name }}
 
-Thank you for your interest in contributing to `jup`!
+Thank you for your interest in contributing to `{{ project_name }}`!
 
 ## Development Setup
 
-To set up a local development environment:
+You need [uv](https://docs.astral.sh/uv/) and [just](https://just.systems/).
 
 ```bash
-# Clone the repository
-git clone https://github.com/andrader/jup
-cd jup
+git clone https://github.com/{{ github_username }}/{{ project_name|lower|replace(' ', '-') }}
+cd {{ project_name|lower|replace(' ', '-') }}
 
-# Install dependencies and create a virtual environment
-uv sync
-
-# Install the tool in editable mode
-uv pip install -e .
-
-# Install pre-commit hooks
-uv run pre-commit install
-uv run pre-commit install --hook-type commit-msg
+# Install the project and its dev dependencies, then the git hooks
+just setup
 ```
 
 ## Tooling
 
-This project uses the following tools for development:
-- **[Ruff](https://docs.astral.sh/ruff/)**: For extremely fast linting and formatting.
-- **[ty](https://ty.astral.sh/)**: A high-performance Python type checker.
-- **[just](https://just.systems/)**: A command runner to automate tasks (run `just qa` to run all checks).
-- **[Commitizen](https://commitizen-tools.github.io/commitizen/)**: To ensure standard conventional commits. Use `uv run cz commit` to commit changes.
-- **[Pre-commit](https://pre-commit.com/)**: To run formatting, linting, type checking, and testing before commits.
-- **[Python Semantic Release](https://python-semantic-release.readthedocs.io/)**: For automated versioning and changelog generation in CI.
+- **[Ruff](https://docs.astral.sh/ruff/)**: linting and formatting.
+{%- if include_ty %}
+- **[ty](https://docs.astral.sh/ty/)**: type checking.
+{%- endif %}
+- **[pytest](https://docs.pytest.org/)**: tests.
+- **[prek](https://prek.j178.dev/)**: runs the hooks in `.pre-commit-config.yaml`. On commit they lint{% if include_ty %}, format, and type check{% else %} and format{% endif %}; they do not run tests.
+{%- if include_commitizen %}
+- **[Commitizen](https://commitizen-tools.github.io/commitizen/)**: writes and validates conventional commit messages.
+{%- endif %}
+{%- if include_semantic_release %}
+- **[Python Semantic Release](https://python-semantic-release.readthedocs.io/)**: versioning and changelog from conventional commits.
+{%- endif %}
 
 ## Task Runner Commands
 
-Run tasks using `just`:
-
 ```bash
-just format     # Format code with Ruff
-just lint       # Lint code with Ruff
-just typecheck  # Run type checking with ty
-just test       # Run tests with pytest
-just qa         # Run lint, typecheck, and test
+just format      # Format code with Ruff
+just lint        # Lint code with Ruff
+{%- if include_ty %}
+just typecheck   # Run type checking with ty
+{%- endif %}
+just test        # Run tests with pytest
+just qa          # Run lint{% if include_ty %}, typecheck,{% endif %} and test
+{%- if include_docs %}
+just docs-serve  # Serve the documentation locally
+just docs-build  # Build the documentation
+{%- endif %}
 ```
+{%- if include_commitizen or include_semantic_release %}
 
 ## Committing
 
-We use conventional commits. Please use `commitizen` to construct your commit messages:
+We use [conventional commits](https://www.conventionalcommits.org/).
+{%- if include_commitizen %} Commitizen can build the message for you:
 
 ```bash
 uv run cz commit
 ```
 
-The `commit-msg` pre-commit hook will validate the message format.
+The `commit-msg` hook validates the message format.
+{%- endif %}
+{%- endif %}
 
 ## Publishing to PyPI
+{%- if include_workflows %}
 
-### Automated (CI/CD)
+### Automated
 
-A CI/CD pipeline (e.g., GitHub Actions) is set up to run `python-semantic-release` upon a merge to the `main` branch. This automatically bumps the version, creates a GitHub release, and publishes to PyPI.
+`.github/workflows/release.yml` runs on every push to `main` (and on manual dispatch). It runs Python Semantic Release and, when that creates a release, publishes to PyPI. Set up [trusted publishing](https://docs.pypi.org/trusted-publishers/) for this workflow first.
 
-### Manual Publishing
+### Manual
+{%- elif include_semantic_release %}
 
-To publish manually using `uv`:
+Bump the version, update `CHANGELOG.md`, tag and push the release:
 
 ```bash
-# Build the package
-uv build
+uv run semantic-release version --skip-build
+```
 
-# Publish to PyPI
+Then build and publish:
+{%- endif %}
+
+```bash
+uv build
 uv publish
 ```
