@@ -25,6 +25,8 @@ To generate a new project from this template, ensure you have `uv` and `copier` 
 
 ```bash
 uvx copier copy https://github.com/andrader/python-pkg-template.git path/to/your-project
+cd path/to/your-project
+git init -b main
 ```
 
 ### Prompts
@@ -43,6 +45,8 @@ After generating the project, follow the `CONTRIBUTING.md` instructions within t
 
 ```bash
 just setup
+git add .
+git commit -m "chore: initial commit"
 ```
 
 Run all quality checks:
