@@ -7,9 +7,15 @@
 ```bash
 pip install {{ project_slug }}
 ```
+{%- if include_docs %}
 
-{% if include_docs %}
 ## Documentation
 
 For more information, see the [documentation](docs/index.md).
-{% endif %}
+{%- endif %}
+{%- if include_workflows and include_semantic_release %}
+
+## Releasing
+
+Before the first release: set up [trusted publishing](https://docs.pypi.org/trusted-publishers/) on PyPI for `release.yml`.
+{%- endif %}
