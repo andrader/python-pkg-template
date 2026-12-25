@@ -1,7 +1,7 @@
 [project]
-site_name = "{{ project_name }}"
-site_description = "{{ project_description }}"
-repo_url = "https://github.com/{{ github_username }}/{{ project_name|lower|replace(' ', '-') }}"
+site_name = {{ project_name|to_json(ensure_ascii=False) }}
+site_description = {{ project_description|to_json(ensure_ascii=False) }}
+repo_url = "https://github.com/{{ github_username }}/{{ project_slug }}"
 nav = [
   { "Home" = "index.md" },
 ]

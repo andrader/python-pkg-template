@@ -1,11 +1,11 @@
 [project]
-name = "{{ project_name|lower|replace(' ', '-') }}"
+name = "{{ project_slug }}"
 version = "0.1.0"
-description = "{{ project_description }}"
+description = {{ project_description|to_json(ensure_ascii=False) }}
 readme = "README.md"
 requires-python = ">=3.12"
 authors = [
-    { name = "{{ author_name }}", email = "{{ author_email }}" }
+    { name = {{ author_name|to_json(ensure_ascii=False) }}, email = {{ author_email|to_json(ensure_ascii=False) }} }
 ]
 dependencies = [
 {%- if include_cli %}
@@ -17,13 +17,13 @@ dependencies = [
 {% endif %}]
 
 [project.urls]
-Homepage = "https://github.com/{{ github_username }}/{{ project_name|lower|replace(' ', '-') }}"
-Issues = "https://github.com/{{ github_username }}/{{ project_name|lower|replace(' ', '-') }}/issues"
-Repository = "https://github.com/{{ github_username }}/{{ project_name|lower|replace(' ', '-') }}"
+Homepage = "https://github.com/{{ github_username }}/{{ project_slug }}"
+Issues = "https://github.com/{{ github_username }}/{{ project_slug }}/issues"
+Repository = "https://github.com/{{ github_username }}/{{ project_slug }}"
 {%- if include_cli %}
 
 [project.scripts]
-{{ project_name|lower|replace(' ', '-') }} = "{{ package_name }}.main:app"
+{{ project_slug }} = "{{ package_name }}.main:app"
 {%- endif %}
 
 [build-system]
