@@ -21,7 +21,7 @@ A [copier](https://github.com/copier-org/copier) template for scaffolding modern
 
 ## Quick Start
 
-To generate a new project from this template, ensure you have `uv` and `copier` installed, then run:
+You need [uv](https://docs.astral.sh/uv/) and [just](https://just.systems/). `uvx` downloads Copier for you. To generate a new project, run:
 
 ```bash
 uvx copier copy gh:andrader/python-pkg-template path/to/your-project
@@ -52,3 +52,14 @@ Run all quality checks:
 ```bash
 just qa
 ```
+
+## Updating a project
+
+To bring in later template changes, commit your work, then run this in the project folder:
+
+```bash
+uvx copier update
+uv lock
+```
+
+Copier asks the questions again with your previous answers filled in; add `--defaults` to keep them all. Resolve any conflict markers before running `uv lock`, then run `just qa`, review the diff and commit it, including `uv.lock`.
