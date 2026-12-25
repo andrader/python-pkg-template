@@ -19,7 +19,7 @@ A [copier](https://github.com/copier-org/copier) template for scaffolding modern
     - **[Commitizen](https://github.com/commitizen-tools/commitizen)** for conventional commits.
     - **[FastAPI](https://fastapi.tiangolo.com/)** API with a health endpoint (off by default).
 
-## Usage
+## Quick Start
 
 To generate a new project from this template, ensure you have `uv` and `copier` installed, then run:
 
@@ -28,8 +28,6 @@ uvx copier copy gh:andrader/python-pkg-template path/to/your-project
 cd path/to/your-project
 git init -b main
 ```
-
-### Prompts
 
 Copier will ask you several questions to customize your project:
 
