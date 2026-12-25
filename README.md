@@ -24,7 +24,7 @@ A [copier](https://github.com/copier-org/copier) template for scaffolding modern
 To generate a new project from this template, ensure you have `uv` and `copier` installed, then run:
 
 ```bash
-uvx copier copy https://github.com/andrader/python-pkg-template.git path/to/your-project
+uvx copier copy gh:andrader/python-pkg-template path/to/your-project
 cd path/to/your-project
 git init -b main
 ```
