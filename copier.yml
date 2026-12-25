@@ -1,13 +1,24 @@
 _subdirectory: template
 
+_tasks:
+  - command: |
+      set -e
+      if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+        echo "Already in a git repository: run 'just setup' and commit the changes yourself."
+        exit 0
+      fi
+      git init -b main
+      git commit --allow-empty -m "initial commit"
+      just setup
+      git add .
+      git commit -m "chore: add scaffolding"
+    when: "{{ _copier_operation == 'copy' }}"
+
 _message_after_copy: |
   Your project is ready. Next steps:
 
     cd "{{ _copier_conf.dst_path }}"
-    git init -b main
-    just setup
-    git add .
-    git commit -m "chore: initial commit"
+    just qa
 
 project_name:
   type: str
