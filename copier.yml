@@ -78,8 +78,7 @@ include_semantic_release:
 include_workflows:
   type: bool
   help: "Include GitHub Actions workflows?"
-  default: "{{ include_semantic_release }}"
-  when: "{{ include_semantic_release }}"
+  default: true
 
 include_cli:
   type: bool

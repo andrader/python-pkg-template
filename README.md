@@ -14,7 +14,7 @@ A [copier](https://github.com/copier-org/copier) template for scaffolding modern
     - **[Zensical](https://github.com/zensical/zensical)** documentation setup.
     - **ty** for high-performance type checking.
     - **Python Semantic Release** for automated versioning and changelogs.
-    - **GitHub Actions** release workflows.
+    - **GitHub Actions** CI and release workflows.
     - **Typer** CLI entry point boilerplate.
     - **[Commitizen](https://github.com/commitizen-tools/commitizen)** for conventional commits.
     - **[FastAPI](https://fastapi.tiangolo.com/)** API with a health endpoint (off by default).

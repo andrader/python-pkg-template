@@ -7,8 +7,8 @@ Thank you for your interest in contributing to `{{ project_name }}`!
 You need [uv](https://docs.astral.sh/uv/) and [just](https://just.systems/).
 
 ```bash
-git clone https://github.com/{{ github_username }}/{{ project_name|lower|replace(' ', '-') }}
-cd {{ project_name|lower|replace(' ', '-') }}
+git clone https://github.com/{{ github_username }}/{{ project_slug }}
+cd {{ project_slug }}
 
 # Install the project and its dev dependencies, then the git hooks
 just setup
@@ -46,6 +46,9 @@ just api-serve   # Run the API development server (health check at /health)
 just docs-serve  # Serve the documentation locally
 just docs-build  # Build the documentation
 {%- endif %}
+{%- if include_semantic_release %}
+just release     # Bump the version, tag, push and create the GitHub release
+{%- endif %}
 ```
 {%- if include_commitizen or include_semantic_release %}
 
@@ -61,27 +64,32 @@ uv run cz commit
 The `commit-msg` hook validates the message format.
 {%- endif %}
 {%- endif %}
-
-## Publishing to PyPI
 {%- if include_workflows %}
 
-### Automated
+## Continuous integration
 
-`.github/workflows/release.yml` runs on every push to `main` (and on manual dispatch). It runs Python Semantic Release and, when that creates a release, publishes to PyPI. Set up [trusted publishing](https://docs.pypi.org/trusted-publishers/) for this workflow first.
+`.github/workflows/ci.yml` runs `just qa` on pull requests and pushes to `main`.
+{%- endif %}
 
-### Manual
-{%- elif include_semantic_release %}
+## Publishing to PyPI
 
-Bump the version, update `CHANGELOG.md`, tag and push the release:
+The first release is 0.1.0.
+{%- if include_workflows and include_semantic_release %} Releases are manual:
+
+1. Once, set up [trusted publishing](https://docs.pypi.org/trusted-publishers/) on PyPI for the `release.yml` workflow.
+2. Run the **Release** workflow on `main` from the Actions tab. It runs the checks, bumps the version, tags and publishes.
+
+If only the upload fails, use **Re-run failed jobs** on that run.
+{%- elif include_semantic_release %} Set `GH_TOKEN` to a GitHub token, then release and publish:
 
 ```bash
-uv run semantic-release version --skip-build
+just release
+uv publish
 ```
-
-Then build and publish:
-{%- endif %}
+{%- else %}
 
 ```bash
 uv build
 uv publish
 ```
+{%- endif %}
